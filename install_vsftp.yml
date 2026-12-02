@@ -1,0 +1,18 @@
+---
+- name: Install and start vsftpd
+  hosts: all
+  become: yes
+
+  tasks:
+    - name: Install vsftpd
+      ansible.builtin.package:
+        name: vsftpd
+        state: present
+
+    - name: Enable and start vsftpd
+      ansible.builtin.service:
+        name: vsftpd
+        state: started
+        enabled: true
+
+  
