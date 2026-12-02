@@ -1,0 +1,20 @@
+name: DevOps Demo
+
+on:
+  workflow_dispatch:
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show Environment
+        run: env
+
+      - name: Show Running Processes
+        run: ps -ef
+
+      - name: Show Network
+        run: ip addr
