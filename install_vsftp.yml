@@ -1,7 +1,7 @@
 ---
 - name: Install and start vsftpd
   hosts: all
-  become: yes
+  #become: yes
 
   tasks:
     - name: Install vsftpd
