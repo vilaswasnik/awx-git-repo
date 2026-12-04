@@ -1,0 +1,10 @@
+---
+- name: fullinstall
+  hosts: all
+  roles:
+  - fullinstall
+
+- name: basicinstall
+  hosts: all
+  roles:
+  - basicinstall

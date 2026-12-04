@@ -1,0 +1,20 @@
+---
+- name : apply security updates and reboot is required
+  hosts: all
+  become: yes
+  tasks:
+    - name: apply security updates only
+      ansible.builtin.dnf:
+        name: '*'
+        state: latest
+        security: yes
+    - name: check if reboot is required
+      ansible.builtin.command: needs-restarting -r
+      register: reboot_required
+      failed_when: false
+      changed_when: false
+      ignore_errors: yes
+    - name: reboot the server if required
+      ansible.builtin.reboot:
+        reboot_timeout: 600
+      when: reboot_required.rc == 1 

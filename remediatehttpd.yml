@@ -1,0 +1,34 @@
+---
+- name: remediate httpd cve-2023-23397
+  hosts: all
+  become: yes
+  tasks:
+    - name: update httpd to the fixed version
+      ansible.builtin.yum:
+        name: httpd
+        state: latest
+      notify: restart httpd
+    - name: ensure httpd is running and enabled
+      ansible.builtin.service:
+        name: httpd
+        state: started
+        enabled: yes
+    - name: check if httpd is running
+      ansible.builtin.systemd:
+        name: httpd
+        state: started
+      register: httpd_status
+      failed_when: httpd_status.status.ActiveState != "active"
+    - name: show version for the reported CVE
+      ansible.builtin.command: httpd -v
+      register: httpd_version
+      changed_when: false
+      failed_when: false
+    - name: display httpd version
+      ansible.builtin.debug:
+        msg: "httpd version: {{ httpd_version.stdout }}"
+  handlers:
+    - name: restart httpd
+      ansible.builtin.service:
+        name: httpd
+        state: restarted

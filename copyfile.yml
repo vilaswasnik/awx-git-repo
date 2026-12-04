@@ -1,0 +1,8 @@
+---
+- hosts: all
+  tasks:
+    - name: Copy a file
+      copy:
+        src: /etc/ansible/playbooks/test.yml
+        dest: /root/
+        mode: '0644'

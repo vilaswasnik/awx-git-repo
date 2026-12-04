@@ -1,0 +1,17 @@
+---
+- name: remediate openssl cve-2023-0286
+  hosts: all
+  become: yes
+  tasks:
+    - name: update openssl to the fixed version
+      ansible.builtin.yum:
+        name: openssl
+        state: latest
+    - name: show version for the reported CVE
+      ansible.builtin.command: openssl version
+      register: openssl_version
+      changed_when: false
+      failed_when: false
+    - name: display openssl version
+      ansible.builtin.debug:
+        msg: "openssl version: {{ openssl_version.stdout }}"

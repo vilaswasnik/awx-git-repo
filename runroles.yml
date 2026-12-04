@@ -1,0 +1,9 @@
+---
+- name: run role
+  hosts: all
+  become: true
+  roles:
+  - httpd
+  - ntpd
+  - named
+  

@@ -1,0 +1,17 @@
+---
+- name: remediate freetype cve-2023-4863
+  hosts: all
+  become: yes
+  tasks:
+    - name: update freetype to the fixed version
+      ansible.builtin.yum:
+        name: freetype
+        state: latest
+    - name: show version for the reported CVE
+      ansible.builtin.command: freetype-config --version
+      register: freetype_version
+      changed_when: false
+      failed_when: false
+    - name: display freetype version
+      ansible.builtin.debug:
+        msg: "freetype version: {{ freetype_version.stdout }}"
