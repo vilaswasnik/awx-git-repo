@@ -1,0 +1,11 @@
+---
+- name: server patch playbook
+ hosts: all 
+ become: yes
+ tasks:
+   - name: server patching
+     ansible.builtin.dnf
+     name: "*"
+     state: latest
+     
+     
