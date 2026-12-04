@@ -1,0 +1,11 @@
+---
+- name : revert httpd to the previous version
+  hosts: all
+  become: yes
+  tasks:
+    - name: revert httpd to the previous version
+      ansible.builtin.yum:
+        name: httpd
+        state: present
+        update_cache: yes
+        allow_downgrade: yes
